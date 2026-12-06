@@ -1,0 +1,30 @@
+// LeetCode 1209: Remove All Adjacent Duplicates in String II
+// Difficulty: Medium
+// URL: https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string-ii/
+// Summary: Solves the task "Remove All Adjacent Duplicates in String II" with a C++17 submission-format approach.
+// Time: O(n)
+// Space: O(n)
+
+// Time:  O(n)
+// Space: O(n)
+
+class Solution {
+public:
+    string removeDuplicates(string s, int k) {
+        vector<pair<char, int>> stk = {{'^', 0}};
+        for (const auto& c : s) {
+            if (stk.back().first == c) {
+                if (++stk.back().second == k) {
+                    stk.pop_back();
+                }
+            } else {
+                stk.emplace_back(c, 1);
+            }
+        }
+        string result;
+        for (const auto& [c, v] : stk) {
+            result += string(v, c);
+        }
+        return result;
+    }
+};
